@@ -318,6 +318,31 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px}
         </div>
       </article>
 
+      <article class="proj" id="bookrec">
+        <div class="shot">
+          <img class="img-light" src="img/bookrec-light.jpg" alt="Bar chart of NDCG@10: popularity 0.07, Markov chain 0.20, tuned BPR 0.41, combined ranker 0.56">
+          <img class="img-dark" src="img/bookrec-dark.jpg" alt="">
+        </div>
+        <div>
+          <h3><a href="https://github.com/woosik-study/cse158-assignment2" target="_blank" rel="noopener">Next-Book Recommender</a></h3>
+          <p class="desc">Predicts the next book a Goodreads reader will pick up by combining personal taste, timing and reading order.</p>
+          <p class="ctx">UC San Diego CSE 158 (Recommender Systems), team of 4</p>
+          <p class="result">Ranking quality (NDCG@10) of <b>0.56</b> against <b>0.41</b> for a tuned BPR baseline</p>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>implicit (BPR)</li><li>scikit-learn</li><li>Jupyter</li></ul>
+          <div class="plinks">
+            <a href="https://github.com/woosik-study/cse158-assignment2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code</a>
+          </div>
+          <details>
+            <summary>Read the details</summary>
+            <dl class="dl">
+              <dt>Problem</dt><dd>Given a reader's history, rank the book they read next above 99 other books. The data is 2.55 million Goodreads interactions from 86,786 readers, and 72% of the book to book transitions we needed to predict had never been seen before.</dd>
+              <dt>What I built</dt><dd><ul><li>The modeling section: popularity and Markov chain baselines, a tuned BPR model (matrix factorization trained on pairs of read and unread books), and a second-stage gradient boosted ranker over the BPR score plus order, timing and popularity features</li><li>Leakage-safe training: the ranker learns from examples built one step back in each reader's history, so it never sees a validation or test target</li><li>An ablation by feature group and a permutation importance check to show which signals matter</li><li>Integration of four members' sections into one notebook, with every number in the text checked against a fresh run</li></ul></dd>
+              <dt>Result</dt><dd>NDCG@10 rose from 0.41 to 0.56 (bootstrap 95% interval on the gain: 0.144 to 0.154). Removing taste costs 0.13, timing 0.06 and order 0.03. The write-up also states the limits: metrics use sampled negatives, and part of the gain comes from books that are new to the catalog.</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
       <article class="proj" id="watchtower">
         <div class="shot"><img src="img/watchtower.jpg" alt="WatchTower analytics dashboard with user, activity and latency panels"></div>
         <div>
