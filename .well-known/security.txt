@@ -1,0 +1,5 @@
+Contact: mailto:wok017@ucsd.edu
+Contact: https://www.linkedin.com/in/woosikkim-ucsd
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, ko
+Canonical: https://woosik-study.github.io/.well-known/security.txt
